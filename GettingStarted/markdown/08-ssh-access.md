@@ -77,6 +77,12 @@ firewall rule is changed.** The OpenSSH package must be installed, because Solo
 runs the `sshd.exe` it provides; the Windows service does not have to be
 running, and need not be set to start.
 
+**Which `sshd.exe`.** Microsoft's OpenSSH package is in
+`C:\Program Files\OpenSSH`; the Windows feature "OpenSSH Server" is in
+`C:\Windows\System32\OpenSSH`. A Windows update can add the feature beside the
+package. When both are there, Solo uses the package's copy, because removing
+the feature takes its copy away.
+
 **If there is no OpenSSH package**, the installer offers to install Microsoft's
 OpenSSH server from the release's `ssh-server` folder. See
 [Installing](01-installation.html).
