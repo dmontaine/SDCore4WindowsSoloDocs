@@ -94,7 +94,7 @@ rule, named `SD-Solo-API-In-TCP`:
 
 **To change it afterwards from SD**, after `admin`: `remote.api open`, `remote.api local` or
 `remote.api off` (or the A key of `tool.remote`: the word is chosen from a list that starts on
-`off`, and `open` wants the word `open` typed, in either case). With no word, `remote.api` reports what is
+`off`, and the box for `open` says it lets other computers in; Run is the one step). With no word, `remote.api` reports what is
 installed. A change asks for the administrator password again and is made by the doors
 helper the installer set up. It works from any session, at this computer or over ssh or the API,
 and needs no elevated window. Off also turns the listener off, and an API change to or from off
@@ -167,7 +167,7 @@ more) of four views, chosen with the keys `1` to `4`:
 
 | View | What it shows and does |
 |---|---|
-| `1` doors | what `remote.api` and `remote.ssh` say with no keyword: **the machine's own answer**, read back from `sd.conf`, Solo's ssh configuration (its listen address) and the firewall rules. `A` changes the API and `S` ssh (`off`, `local` or `open`, from a list that starts on `off`); `open` wants the word `open` typed. After the box the terminal goes to the verb, which asks for the administrator password again |
+| `1` doors | what `remote.api` and `remote.ssh` say with no keyword: **the machine's own answer**, read back from `sd.conf`, Solo's ssh configuration (its listen address) and the firewall rules. `A` changes the API and `S` ssh (`off`, `local` or `open`, from a list that starts on `off`); `open` lets other computers reach this one, and its box says so; Run is the one step, with no word typed. After the box the terminal goes to the verb, which asks for the administrator password again |
 | `2` servers | the SDNet servers you have defined. `X` deletes the one under the cursor (`delete.server`); `N` asks every field and gives **the terminal to `set.server`**, whose `connect` step shows the key the server presents and asks whether to trust it |
 | `3` connected | every session now by the door it came through: user number, kind (user, api, sdnet, phantom), login user, account and origin |
 | `4` TLS | this installation's TLS identity as `settings.report` gives it. Never the private key |
