@@ -106,7 +106,7 @@ first asks what to do with your data and configuration, and Keep comes first:
 **A silent uninstall never deletes your data**; it keeps, as above.
 
 **The API and ssh come back as they were.** Before the uninstaller removes the
-firewall rules and the ssh task, it reads the two doors and notes each as `off`,
+ssh task, it reads the two doors and notes each as `off`,
 `local` or `open` in `doors.saved` in the Solo folder, which Keep leaves beside
 `sd.conf`. A reinstall that reloads your data takes those two words as its
 answers and does not ask: an API you had opened is open again, and ssh that was
@@ -122,7 +122,10 @@ It then stops SD and — after the one administrator consent prompt — removes:
 - the startup task **SD Core Solo** and the ssh task **SD Core Solo SSH**,
   which also stops Solo's ssh server and deletes its administrators-only folder,
   `C:\ProgramData\SDCoreSolo` (all but the host key, when you chose Keep);
-- the firewall rules for the API and for Solo's ssh port, 4251;
+- when you chose Delete, the firewall rules for the API, 4249, and for Solo's ssh
+  port, 4251. **Keep leaves both rules as they are** (2.0-1), as SD Core Solo for
+  Linux does: you will probably install again, and with SD removed nothing listens
+  on those ports. The reinstall that reloads sets them from the noted doors;
 
 and takes `%USERPROFILE%\SDCoreSolo\usr\bin` off your PATH. Last, it keeps or
 deletes your data as you chose, and says what it did and where.

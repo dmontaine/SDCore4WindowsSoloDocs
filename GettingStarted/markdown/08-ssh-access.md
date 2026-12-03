@@ -189,7 +189,8 @@ for `local` and `open`. It does not listen on any other IPv6 address, so `open` 
 in over IPv4 only. (SD Core Solo for Linux has no `::1` listener; Linux's ssh client falls back.)
 
 **The rule is Solo's own, named `SD-Solo-SSH-In-TCP`**, and creating it needs an
-administrator: a firewall rule is machine-wide. The uninstaller removes it.
+administrator: a firewall rule is machine-wide. An uninstall that keeps your data
+leaves it as it is; one that deletes your data removes it.
 
 **To change it afterwards from SD**, after `admin`: `remote.ssh open`, `remote.ssh local` or
 `remote.ssh off` (or the S key of `tool.remote`: the word is chosen from a list that starts on
