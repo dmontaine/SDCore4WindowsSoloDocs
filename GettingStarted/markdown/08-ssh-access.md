@@ -171,7 +171,7 @@ administrator has turned it on (`set.os.access sh on`) — see
 | | |
 |---|---|
 | **`local`** | the listener is `127.0.0.1:4251` and `[::1]:4251`: `ssh -p 4251 you@localhost` works, nothing else can connect. Unticked, or `ssh=local` in the control file |
-| **`open`** | the listener is `0.0.0.0:4251` (every IPv4 address) and `[::1]:4251` (IPv6 for this computer only), and the firewall rule lets other computers in. The box **Let other computers on your network connect to this one over ssh (port 4251)**, or `ssh=open` |
+| **`open`** | the listener is `0.0.0.0:4251` (every IPv4 address) and `[::1]:4251` (IPv6 for this computer only), and the firewall rule lets other computers in, on every type of network. The box **Let other computers connect to this one over ssh (port 4251)**, or `ssh=open` |
 | **A managed computer** | needs it open, because the SD Core for Linux server connects from elsewhere. Nothing opens it for you |
 
 **Two walls, not one.** The listen address is the first: for `local` the server answers on
@@ -217,6 +217,38 @@ powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\SDCoreSolo\solo-ssh-fire
 rule's remote address rather than disabling it, so the rule reads correctly in
 `wf.msc`. **It changes the firewall rule only, the second wall**: with the server listening on
 `127.0.0.1`, `-Open` lets nobody else in. To open ssh, use `remote.ssh open`, which changes both.
+
+### Every network, and how to close some again
+
+**Solo opens its port on every network.** `open` (the installer's box, `ssh=open` or
+`remote.ssh open`) sets the rule to any address and to every type of network Windows knows —
+Domain, Private and Public (the rule's Profile is `Any`) — so you reach Solo from wherever the
+computer is. The API's door is the same (09).
+
+**Security suggestion: close the port on networks that should not reach it.** If a type of
+network should not reach Solo (Public, for a laptop on hotel or airport networks, say), take that type
+off the rule yourself. See what type Windows calls the network now, and which types the rule
+covers; then, in an elevated PowerShell, keep it off Public networks (the rule keeps the change
+across restarts):
+
+```
+Get-NetConnectionProfile
+Get-NetFirewallRule -Name SD-Solo-SSH-In-TCP | Format-List Name, Profile, Enabled
+Set-NetFirewallRule -Name SD-Solo-SSH-In-TCP -Profile Domain,Private
+```
+
+Or in `wf.msc`: Inbound Rules, **SD Core Solo ssh (port 4251)**, Properties, Advanced, Profiles.
+**Close by network type, not by address**: Solo reads a rule narrowed to some remote addresses as
+`local`.
+
+**Solo keeps your choice.** `solo-ssh-firewall.ps1 -Show` (above) then reports "OFF on some
+networks" and names the types on which other computers may still connect; it also says where
+Windows Firewall does not filter a type at all or blocks all incoming connections. `remote.ssh`
+with no word still says `open`. An upgrade leaves the rule as it is. An uninstall that keeps your
+data notes the types in `doors.saved`, and the reinstall that reloads the data puts the rule back on
+those types (types that could not be read come back as every type).
+**Only `remote.ssh open`, or `open` chosen again at an install (the box, or `ssh=open`), opens
+every type of network again.**
 
 ## The lock-out: three wrong passwords lock the address
 

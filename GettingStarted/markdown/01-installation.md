@@ -77,15 +77,25 @@ Asked on every new installation, whether or not there is a global password.
 | | |
 |---|---|
 | **Provide the SD Core API (port 4249)** | starts the API listener. Off by default |
-| **Let other computers on your network reach it** | opens port 4249 in Windows Firewall. Without it the API answers this computer only |
+| **Let other computers reach it** | opens port 4249 in Windows Firewall, on every type of network. Without it the API answers this computer only |
 | **Provide Solo's ssh server (port 4251)** | shown when an OpenSSH server is already installed. Off by default: unticked, Solo has no ssh server. Ticking it sets up Solo's own ssh server; the computer's own ssh server is not changed either way |
-| **Let other computers on your network connect to this one over ssh (port 4251)** | Solo's ssh server listens on every IPv4 address (`0.0.0.0`) and on `::1`, and its own firewall rule for port 4251 is open to the network. Without it, the server listens on `127.0.0.1` and `::1` only and answers this computer only |
+| **Let other computers connect to this one over ssh (port 4251)** | Solo's ssh server listens on every IPv4 address (`0.0.0.0`) and on `::1`, and its own firewall rule for port 4251 is open to other computers, on every type of network. Without it, the server listens on `127.0.0.1` and `::1` only and answers this computer only |
 | **Install the OpenSSH server** | shown when no ssh server is installed. Installs the MSI from `ssh-server\` and sets up Solo's own ssh server. Off by default |
-| **Let other computers on your network connect to this one over ssh (port 4251)** | the same, for the box above |
+| **Let other computers connect to this one over ssh (port 4251)** | the same, for the box above |
 
 **As delivered the API is off and ssh answers this computer only**, as in SD
 Core for Windows: leave every box as it is and nothing is reachable from
 another computer.
+
+**Security suggestion: "other computers" opens every network; close the ones you do not want.**
+Either *Let other computers* box (and later `remote.api open` or `remote.ssh open`) opens the port
+on every type of network Windows knows — Domain, Private and Public — so you reach Solo wherever
+the computer is. To keep a type out (Public, say), take it off the rule yourself in an elevated
+PowerShell (`Set-NetFirewallRule -Name SD-Solo-API-In-TCP -Profile Domain,Private`, and the same
+for `SD-Solo-SSH-In-TCP`) or in `wf.msc`. Solo keeps your choice through upgrades and a reinstall
+that reloads your data, and opens every network again only when `remote.api open` or
+`remote.ssh open` is run, or `open` is chosen again at an install. See
+[ssh access](08-ssh-access.html) and [API access](09-api-access.html).
 
 **When Solo's ssh server is on,** it runs on port 4251 and starts with Windows.
 You sign in to it with your Windows account name and password, and it starts

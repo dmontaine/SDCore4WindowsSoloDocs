@@ -89,7 +89,7 @@ rule, named `SD-Solo-API-In-TCP`:
 
 | | |
 |---|---|
-| **Let other computers on your network reach it** | the installer asks, or `api=open` in the control file. Unticked, or `api=local`, the rule allows this computer only |
+| **Let other computers reach it** | the installer asks, or `api=open` in the control file: any address, on every type of network. Unticked, or `api=local`, the rule allows this computer only |
 | **A managed computer** | needs it open. Nothing opens it for you |
 
 **To change it afterwards from SD**, after `admin`: `remote.api open`, `remote.api local` or
@@ -135,6 +135,19 @@ lets reach this one, subject to Solo's own rule and its sign-in.
 `-Open` allows any address, `-Restrict` this computer only, and `-Show`
 reports without changing anything (and needs no elevation). It exits `0`
 applied, `1` failed, `2` refused.
+
+**Every network, and how to close some again.** `open` (the installer's box, `api=open` or
+`remote.api open`) sets the rule to any address on every type of network Windows knows — Domain,
+Private and Public — so you reach Solo from wherever the computer is. **Security suggestion: if a
+type of network should not reach the API** (Public, say), take it off the rule yourself, as for ssh
+(08): `Get-NetConnectionProfile` shows the type Windows calls the network now, and in an elevated
+PowerShell `Set-NetFirewallRule -Name SD-Solo-API-In-TCP -Profile Domain,Private` keeps it off
+Public networks, across restarts (or `wf.msc`: the rule **SD Core Solo API (SDClient)**,
+Properties, Advanced, Profiles). Close by type, not by address: Solo reads a rule narrowed to some
+addresses as `local`. `-Show` then reports "OFF on some networks" and names the types (`remote.api`
+with no word still says `open`); an upgrade leaves the rule as it is, and an uninstall that keeps
+your data notes the types in `doors.saved` for the reinstall that reloads it. **Only
+`remote.api open`, or `open` chosen again at an install, opens every type of network again.**
 
 **To turn the API off or on** after installing, run `solo-api-listener.ps1`
 with `-Off`, `-On` or `-Show`, then `sd-solo -stop` and `sd-solo -start`. The
