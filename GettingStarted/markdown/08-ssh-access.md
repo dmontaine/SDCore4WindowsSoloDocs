@@ -251,6 +251,11 @@ those types (types that could not be read come back as every type).
 **Only `remote.ssh open`, or `open` chosen again at an install (the box, or `ssh=open`), opens
 every type of network again.**
 
+**`open` lets the connection in at this computer only** (2.0-1): a router's port forward for 4251,
+a cloud provider's firewall, or a firewall other than Windows Firewall can still stop it, and Solo
+does not see them. Test from another network before you rely on it; see *API access* (09) for the
+list.
+
 ## The lock-out: three wrong passwords lock the address
 
 **Three wrong Windows passwords from one address within ten minutes lock that address for ten minutes.**

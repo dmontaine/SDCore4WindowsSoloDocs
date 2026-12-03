@@ -149,6 +149,20 @@ with no word still says `open`); an upgrade leaves the rule as it is, and an uni
 your data notes the types in `doors.saved` for the reinstall that reloads it. **Only
 `remote.api open`, or `open` chosen again at an install, opens every type of network again.**
 
+**The API listens on IPv4 only.** Both `127.0.0.1:4249` and `0.0.0.0:4249` are IPv4 addresses, so
+a client connects to the computer's IPv4 address (or a name that resolves to one); an IPv6 address
+is refused by Windows before Solo sees it.
+
+**"open" means this computer lets the connection in; it says nothing of the networks in between**
+(2.0-1). `remote.api` and `remote.ssh` read this computer's listener and its Windows Firewall
+rules, and nothing else. Away from home, other things can still stop the connection, and Solo
+neither sees nor changes them: a router forwards nothing until a port forward for 4249 or 4251 is
+set on it (and its address may change unless the provider fixes it); a cloud server has its
+provider's firewall in front of it, which must allow the port as well; and a firewall other than
+Windows Firewall (part of a security suite, say) is not read, so Solo reports `open` whatever it
+does. Test from another network before you rely on it. Opening a port to the internet exposes the
+sign-in to everyone who finds it; prefer a VPN, or a rule limited to your own addresses.
+
 **To turn the API off or on** after installing, run `solo-api-listener.ps1`
 with `-Off`, `-On` or `-Show`, then `sd-solo -stop` and `sd-solo -start`. The
 listener is read only at start-up.
