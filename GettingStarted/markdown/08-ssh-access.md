@@ -245,7 +245,8 @@ Or in `wf.msc`: Inbound Rules, **SD Core Solo ssh (port 4251)**, Properties, Adv
 **Solo keeps your choice.** `solo-ssh-firewall.ps1 -Show` (above) then reports "OFF on some
 networks" and names the types on which other computers may still connect; it also says where
 Windows Firewall does not filter a type at all or blocks all incoming connections. `remote.ssh`
-with no word still says `open`. An upgrade leaves the rule as it is. An uninstall that keeps your
+with no word says so too (2.0-1): *ssh is open only while Windows calls the network Domain or
+Private: on other types of network only this computer can connect*. An upgrade leaves the rule as it is. An uninstall that keeps your
 data notes the types in `doors.saved`, and the reinstall that reloads the data puts the rule back on
 those types (types that could not be read come back as every type).
 **Only `remote.ssh open`, or `open` chosen again at an install (the box, or `ssh=open`), opens

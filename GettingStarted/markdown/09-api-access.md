@@ -144,8 +144,8 @@ type of network should not reach the API** (Public, say), take it off the rule y
 PowerShell `Set-NetFirewallRule -Name SD-Solo-API-In-TCP -Profile Domain,Private` keeps it off
 Public networks, across restarts (or `wf.msc`: the rule **SD Core Solo API (SDClient)**,
 Properties, Advanced, Profiles). Close by type, not by address: Solo reads a rule narrowed to some
-addresses as `local`. `-Show` then reports "OFF on some networks" and names the types (`remote.api`
-with no word still says `open`); an upgrade leaves the rule as it is, and an uninstall that keeps
+addresses as `local`. `-Show` then reports "OFF on some networks" and names the types, and so does `remote.api`
+with no word (2.0-1: *The API is open only while Windows calls the network ...*); an upgrade leaves the rule as it is, and an uninstall that keeps
 your data notes the types in `doors.saved` for the reinstall that reloads it. **Only
 `remote.api open`, or `open` chosen again at an install, opens every type of network again.**
 
