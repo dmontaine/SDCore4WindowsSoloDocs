@@ -164,7 +164,9 @@ the SD installer put them there — other programs may use them. Remove them fro
 uninstalling removes what it opened on them. Port 22 is not Solo's, and
 uninstalling does not change it. Keep keeps your optional ssh
 key file and the server's host key, so a client that trusted the host key still
-does after a reinstall; Delete removes both, and a client then sees a new one.
+does after a reinstall that reloads the data; Delete removes both, and a client then
+sees a new one. A reinstall that answers **start clean** makes a new host key too
+(2.0-1), as SD Core Solo for Linux does.
 
 **If the administrator step cannot run**, the uninstaller says *"The startup
 task, firewall rule or ssh setting could not be removed"* and names the log.

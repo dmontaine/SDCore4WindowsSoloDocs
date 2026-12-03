@@ -134,7 +134,7 @@ permits everything.
 |---|---|---|
 | `LPTRWIDE` | 80 | Default page width for the printer. Range 10 to 1000 |
 | `LPTRHIGH` | 66 | Default page depth for the printer. Range 10 to 32767 |
-| `SPOOLER` | empty | The Windows printer a print job goes to when `setptr` names none (`at` wins); empty is the Windows default printer. On SD Core Solo for Linux it is the spooler command instead |
+| `SPOOLER` | empty | The spooler to hand print jobs to: a command, run as `SPOOLER [-n copies] [-d printer] [-t banner] [-o options] [-o landscape] jobfile`, as on SD Core Solo for Linux. Empty is the Windows default printer (or `setptr`'s `at` printer). A value whose first word is no command is a printer name, as in WS2.0-0 |
 
 ## Sorting
 
