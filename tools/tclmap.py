@@ -189,7 +189,8 @@ DOCS = [
  ('GettingStarted', '24a-setting-up-the-ai-helper.md', """
    set.ai tool.ai
  """),
- ('GettingStarted', '08-ssh-access.md', """
+ # 4 Dec 26 (RELEASE_1.1 451): 08 split at "Reaching the computer from the network"; both verbs are explained on 08a.
+ ('GettingStarted', '08a-ssh-access-network-and-session.md', """
    remote.ssh tool.remote
  """),
  ('GettingStarted', '09-api-access.md', """
@@ -270,7 +271,8 @@ DOCS = [
    set.viewer tool.viewers
  """),
  # 20 Oct 26 Solo carry 8: set.net.access (the NET gate of API request 29) is explained on the API page.
- ('GettingStarted', '09-api-access.md', """
+ # 4 Dec 26 (RELEASE_1.1 451): request 29 moved to 09a in the split.
+ ('GettingStarted', '09a-api-access-session-and-libraries.md', """
    set.net.access
  """),
  ('GettingStarted', '04-scheduled-jobs.md', """

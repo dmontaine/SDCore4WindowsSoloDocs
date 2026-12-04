@@ -151,4 +151,4 @@ account's own folder when it opens an operating-system file by pathname (plus
 any folder the administrator listed in `NETDIRS`); with the switch on, a
 session is held only by Windows' permissions on your user. What a session may do
 inside the files SD itself opens is whatever Windows lets your user do — see
-[API access](09-api-access.html#a-session-is-held-to-its-own-account).
+[API access](09a-api-access-session-and-libraries.html#a-session-is-held-to-its-own-account).
