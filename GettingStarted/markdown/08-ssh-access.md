@@ -239,8 +239,11 @@ Set-NetFirewallRule -Name SD-Solo-SSH-In-TCP -Profile Domain,Private
 ```
 
 Or in `wf.msc`: Inbound Rules, **SD Core Solo ssh (port 4251)**, Properties, Advanced, Profiles.
-**Close by network type, not by address**: Solo reads a rule narrowed to some remote addresses as
-`local`.
+You may also narrow the rule to some remote addresses (Properties, Scope, Remote IP address):
+`remote.ssh` still reports the door `open`, and `solo-ssh-firewall.ps1 -Show` reports "ON for some
+addresses only" and names them. The uninstall that keeps your data leaves the rule as it is, and the
+reinstall that reloads it keeps those addresses (2.0-1); only `remote.ssh open` opens every address
+again.
 
 **Solo keeps your choice.** `solo-ssh-firewall.ps1 -Show` (above) then reports "OFF on some
 networks" and names the types on which other computers may still connect; it also says where

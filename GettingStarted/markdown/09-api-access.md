@@ -143,11 +143,13 @@ type of network should not reach the API** (Public, say), take it off the rule y
 (08): `Get-NetConnectionProfile` shows the type Windows calls the network now, and in an elevated
 PowerShell `Set-NetFirewallRule -Name SD-Solo-API-In-TCP -Profile Domain,Private` keeps it off
 Public networks, across restarts (or `wf.msc`: the rule **SD Core Solo API (SDClient)**,
-Properties, Advanced, Profiles). Close by type, not by address: Solo reads a rule narrowed to some
-addresses as `local`. `-Show` then reports "OFF on some networks" and names the types, and so does `remote.api`
+Properties, Advanced, Profiles). `-Show` then reports "OFF on some networks" and names the types, and so does `remote.api`
 with no word (2.0-1: *The API is open only while Windows calls the network ...*); an upgrade leaves the rule as it is, and an uninstall that keeps
-your data notes the types in `doors.saved` for the reinstall that reloads it. **Only
-`remote.api open`, or `open` chosen again at an install, opens every type of network again.**
+your data notes the types in `doors.saved` for the reinstall that reloads it. You may also narrow the rule to some remote
+addresses (Properties, Scope, Remote IP address): `remote.api` still reports the door `open`, and
+`api-firewall.ps1 -Show` reports "ON for some addresses only" and names them. The uninstall that keeps your data leaves the rule
+as it is, and the reinstall that reloads it keeps those addresses (2.0-1). **Only
+`remote.api open`, or `open` chosen again at an install, opens every type of network and every address again.**
 
 **The API listens on IPv4 only.** Both `127.0.0.1:4249` and `0.0.0.0:4249` are IPv4 addresses, so
 a client connects to the computer's IPv4 address (or a name that resolves to one); an IPv6 address
