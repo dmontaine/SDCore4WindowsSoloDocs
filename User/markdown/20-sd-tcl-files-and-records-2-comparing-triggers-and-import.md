@@ -60,7 +60,8 @@ An item with no carriage return is **not rewritten**, so a second run says
 directory file*), and it must open (*Cannot open*). A file name is required.
 The global catalog's directories (`gcat` and `global.bp.out`) and `solo.policy` are
 refused as they are for `ed` and `copy`: only a session signed in with the global
-password may change them.
+password may change them. (Deleting a program after `admin` also removes its global
+catalog entry: see [SD TCL - Files and Records](20-sd-tcl-files-and-records.html).)
 
 ## Copying an operating system file
 

@@ -8,7 +8,7 @@ what it touches. The passwords and what each one guards are on
 ## The global catalog
 
 **Nobody changes the global catalog in a session** — not with `admin`, not with
-the global password. `catalog ... global`, and `delete.catalog` of a name that is
+the global password — with the one exception below. `catalog ... global`, and `delete.catalog` of a name that is
 global (a name starting `!`, `_` or `$`), are refused, and so is a program's
 own `write`, `delete` or `clear` of `global.bp.out` and `gcat`:
 
@@ -16,6 +16,11 @@ own `write`, `delete` or `clear` of `global.bp.out` and `gcat`:
 :catalog bp myprog global
 The global catalog holds the SD Core server's programs from global.bp.out and is changed only by sync.global.catalog
 ```
+
+**The exception (2.0-1): deleting a program after `admin`.** `delete` of a
+program whose name is in the global catalog removes that global entry along with
+the program; without `admin` it is refused and nothing is touched. See *SD TCL -
+Files and Records* in the User guide.
 
 This matters because the global catalog holds the programs SD runs for
 everybody, `$login` among them. **Replacing one runs your code in every session,
