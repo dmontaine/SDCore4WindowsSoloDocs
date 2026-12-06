@@ -36,7 +36,8 @@ import mkdoc
 
 DOCS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRODUCT = "SD Core Solo for Windows"
-VERSION = "WS2.0-0"
+# 6 Dec 26: the set indexes carry the release (WS2.0-1); a page's own footer is set by release.ps1, page by page.
+VERSION = "WS2.0-1"
 
 # ── Set definitions ──────────────────────────────────────────
 

@@ -3,8 +3,16 @@
     deliverable with a checksum.
 
     command line:
-        tools\release.ps1 [-Set GettingStarted] [-Version WS2.0-0] [-OutDir <dir>]
-                          [-Force] [-NoZip]
+        tools\release.ps1 [-Set GettingStarted] [-Version WS2.0-1] [-BaseVersion WS2.0-0]
+                          [-OutDir <dir>] [-Force] [-NoZip]
+
+    A PAGE'S FOOTER NAMES THE RELEASE THAT LAST CHANGED IT (owner, 2 Dec 2026:
+    "only the pages changed need to show 2.0-1 in the footer, other pages can
+    stay 2.0-0"; from SDCore4WindowsDocs).  A page whose markdown differs from
+    the tag -BaseVersion in this repository, or did not exist there, is
+    rendered with -Version; every other page with -BaseVersion.  The tag must
+    exist, or nothing is rendered.  The bound book and the set index carry
+    -Version.  Give -BaseVersion equal to -Version for one version throughout.
 
     WHY THIS EXISTS, and it is not the ten minutes it saves.  Moving the
     documentation into its own repository gave up the only automatic check
@@ -27,7 +35,8 @@
 [CmdletBinding()]
 param(
     [string]$Set     = 'GettingStarted',
-    [string]$Version = 'WS2.0-0',
+    [string]$Version = 'WS2.0-1',
+    [string]$BaseVersion = 'WS2.0-0',
     [string]$OutDir,
     [switch]$Force,
     [switch]$NoZip
@@ -191,6 +200,32 @@ foreach ($s in $sources) {
 Say ("to render   " + $toHtml.Count + " of " + $sources.Count + " page(s) to HTML" +
      $(if ($Force) { "   (-Force)" } else { "" }))
 
+# 6 Dec 26 - THE FOOTER VERSION, PAGE BY PAGE (see the header; as
+# SDCore4WindowsDocs).  git ls-tree prints nothing for a path the tag lacks
+# and writes nothing to stderr, so a new or renamed page is found without a
+# native error record; git diff --quiet exits 1 for a page that differs
+# (committed or not) and anything but 0 or 1 is a failure, not "unchanged".
+$baseHere = (& git -C $root rev-parse --verify --quiet ($BaseVersion + '^{commit}'))
+if ($LASTEXITCODE -ne 0 -or -not $baseHere) {
+    Write-Error ("no tag " + $BaseVersion + " in " + $root + " - the footer versions cannot be decided, and nothing was rendered")
+}
+Say ("base        " + $BaseVersion + " = " + $baseHere + "   (pages changed since it say " + $Version + ")")
+function Get-PageVersion($md) {
+    if ($BaseVersion -eq $Version) { return $Version }
+    $rel = ($Set + '/markdown/' + $md.Name)
+    $inTag = (& git -C $root ls-tree --name-only $BaseVersion -- $rel)
+    if ($LASTEXITCODE -ne 0) { Write-Error ("git ls-tree failed for " + $rel) }
+    if (-not $inTag) { return $Version }
+    & git -C $root diff --quiet $BaseVersion -- $rel
+    if ($LASTEXITCODE -eq 1) { return $Version }
+    if ($LASTEXITCODE -ne 0) { Write-Error ("git diff exited " + $LASTEXITCODE + " for " + $rel) }
+    return $BaseVersion
+}
+$changedSinceBase = @($sources | Where-Object { (Get-PageVersion $_) -eq $Version })
+Say ("footers     " + $changedSinceBase.Count + " page(s) " + $Version + ", " +
+     ($sources.Count - $changedSinceBase.Count) + " page(s) " + $BaseVersion)
+$changedSinceBase | ForEach-Object { Say ("    " + $Version + "  " + $_.Name) }
+
 if ($toHtml.Count -gt 0) {
     # A native exe writing to stderr terminates the script under
     # ErrorActionPreference Stop, so the exit code is read explicitly.
@@ -198,13 +233,19 @@ if ($toHtml.Count -gt 0) {
     # or a local $args gets it clobbered, and the command runs with nothing
     # after it.  This project has paid for that once already.
     $mkdoc = Join-Path $tools 'mkdoc.py'
-    $mkdocArgs = @('--in') + @($toHtml | ForEach-Object { $_.FullName }) +
-                 @('--out', $htmlDir, '--product', 'SD Core Solo for Windows',
-                   '--version', $Version)
-    Say ("python " + $mkdoc + " " + ($mkdocArgs -join ' '))
-    if ($mkdocArgs.Count -lt 5) { Write-Error 'mkdoc argument list is too short to be right' }
-    & python $mkdoc @mkdocArgs 2>&1 | ForEach-Object { Write-Output ("  " + $_) }
-    if ($LASTEXITCODE -ne 0) { Write-Error ("mkdoc.py exited " + $LASTEXITCODE) }
+    $changedNames = @($changedSinceBase | ForEach-Object { $_.Name })
+    foreach ($v in @($Version, $BaseVersion) | Select-Object -Unique) {
+        $group = @($toHtml | Where-Object {
+            if ($v -eq $Version) { $changedNames -contains $_.Name } else { $changedNames -notcontains $_.Name } })
+        if ($group.Count -eq 0) { continue }
+        $mkdocArgs = @('--in') + @($group | ForEach-Object { $_.FullName }) +
+                     @('--out', $htmlDir, '--product', 'SD Core Solo for Windows',
+                       '--version', $v)
+        Say ("python " + $mkdoc + " " + ($mkdocArgs -join ' '))
+        if ($mkdocArgs.Count -lt 7) { Write-Error 'mkdoc argument list is too short to be right' }
+        & python $mkdoc @mkdocArgs 2>&1 | ForEach-Object { Write-Output ("  " + $_) }
+        if ($LASTEXITCODE -ne 0) { Write-Error ("mkdoc.py exited " + $LASTEXITCODE) }
+    }
 }
 
 # THE PDF IS COMPARED AGAINST THE MARKDOWN, NOT AGAINST THE HTML, and README.md
